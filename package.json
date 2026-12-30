@@ -47,11 +47,11 @@
   "dependencies": {
     "commander": "^14.0.0",
     "jszip": "3.10.1",
-    "mammoth": "1.12.1",
+    "mammoth": "1.12.3",
     "pdfjs-dist": "4.10.38",
     "turndown": "7.2.4",
     "yaml": "^2.8.1",
-    "zod": "^4.1.0"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.10",

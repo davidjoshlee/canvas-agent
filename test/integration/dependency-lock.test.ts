@@ -21,7 +21,7 @@ describe("published Word-reader dependency tree", () => {
   it("pins and bundles the compatible parser without the vulnerable formatter", async () => {
     const [lock, manifest] = await Promise.all([json("npm-shrinkwrap.json"), json("package.json")])
     expect(manifest.overrides.mammoth.argparse).toBe("2.0.1")
-    expect(lock.packages["node_modules/mammoth"].version).toBe("1.12.1")
+    expect(lock.packages["node_modules/mammoth"].version).toBe("1.12.3")
     expect(lock.packages["node_modules/mammoth"].inBundle).toBe(true)
     expect(lock.packages["node_modules/argparse"].version).toBe("2.0.1")
     expect(lock.packages["node_modules/argparse"].inBundle).toBe(true)

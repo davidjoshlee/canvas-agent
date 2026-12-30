@@ -13,11 +13,11 @@
       "dependencies": {
         "commander": "^14.0.0",
         "jszip": "3.10.1",
-        "mammoth": "1.12.1",
+        "mammoth": "1.12.3",
         "pdfjs-dist": "4.10.38",
         "turndown": "7.2.4",
         "yaml": "^2.8.1",
-        "zod": "^4.1.0"
+        "zod": "^4.6.6"
       },
       "bin": {
         "canvas-agent": "dist/cli.js"
@@ -1873,9 +1873,9 @@
       }
     },
     "node_modules/mammoth": {
-      "version": "1.12.1",
-      "resolved": "https://registry.npmjs.org/mammoth/-/mammoth-1.12.1.tgz",
-      "integrity": "sha512-nCH9KKjWi3jQ+i8bUKs7k1yrXtSEGpWgF8IYkzsFMcbn+5S6l4bZEBbyx2hOQErFiXPuAs9RPa6qjXVxhyx/8g==",
+      "version": "1.12.3",
+      "resolved": "https://registry.npmjs.org/mammoth/-/mammoth-1.12.3.tgz",
+      "integrity": "sha512-kkv2MrSFk3f/w3uLsz4FG/91LdWp2j+qmp7AjG2v7w2xgX5YDxiaFlaWourXrXtyUR6335+9guyIlPBnhHLvKw==",
       "inBundle": true,
       "license": "BSD-2-Clause",
       "dependencies": {
@@ -2456,9 +2456,9 @@
       }
     },
     "node_modules/zod": {
-      "version": "4.6.5",
-      "resolved": "https://registry.npmjs.org/zod/-/zod-4.6.5.tgz",
-      "integrity": "sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==",
+      "version": "4.6.6",
+      "resolved": "https://registry.npmjs.org/zod/-/zod-4.6.6.tgz",
+      "integrity": "sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==",
       "license": "MIT",
       "funding": {
         "url": "https://github.com/sponsors/colinhacks"
