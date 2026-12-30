@@ -9,7 +9,7 @@ import { INSTRUCTION_FILE_MAX_BYTES } from "../dist/cli/instruction-policy.js"
 import { runInstalledAcademicWorkflowSmoke } from "./lib/package-smoke-academic.mjs"
 
 // Exercise an actual npm package and executable outside the checkout. All CLI
-// inputs are synthetic/offline; registry installation is the only network step.
+// inputs are synthetic/offline; dependency installation and audit use the npm registry.
 const checkout = resolve(import.meta.dirname, "..")
 const root = await mkdtemp(join(tmpdir(), "canvas-agent-package-"))
 const env = Object.fromEntries(
@@ -149,6 +149,32 @@ try {
     ],
     installation,
   )
+  // Match the documented release installation without modifying the user's prefix.
+  const globalPrefix = join(root, "global-prefix")
+  await mkdir(globalPrefix)
+  run(
+    npm,
+    [
+      "install",
+      "--global",
+      "--prefix",
+      globalPrefix,
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      join(root, packed.filename),
+      ...npmConfig,
+    ],
+    workspace,
+  )
+  const globalBin = join(
+    globalPrefix,
+    ...(process.platform === "win32" ? ["canvas-agent.cmd"] : ["bin", "canvas-agent"]),
+  )
+  assert.equal(run(globalBin, ["--version"], workspace).trim(), packed.version)
+  assert(run(globalBin, ["--help"], workspace).includes("Usage: canvas-agent"))
+  const globalInstructions = JSON.parse(run(globalBin, ["instructions", "--json"], workspace))
+  assert(globalInstructions && typeof globalInstructions === "object")
   const installed = join(installation, "node_modules/canvas-agent")
   const audit = JSON.parse(run(npm, ["audit", "--omit=dev", "--json", ...npmConfig], installation))
   assert.equal(audit.metadata.vulnerabilities.total, 0, "Installed dependency audit is not clean")
@@ -237,6 +263,7 @@ try {
         version: JSON.parse(await readFile(join(installed, "package.json"), "utf8")).version,
         commands: commands.length,
         installedVersionTested: true,
+        isolatedGlobalInstallationTested: true,
         removedCommandsRejected: true,
         installedInstructionDiscoveryTested: true,
         optionalLocalVaultHistoryTested: true,

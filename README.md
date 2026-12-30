@@ -26,32 +26,56 @@ context you have already gathered, instead of starting each session from scratch
 
 ## Get started
 
-Requires Node.js 22+ and npm.
+Install the Canvas Agent skill in your coding agent:
 
 ```sh
-npm ci
-npm run build
-node dist/cli.js --help
+npx skills add davidjoshlee/canvas-agent --skill canvas-agent -g
 ```
+
+Then ask, “Help me set up Canvas Agent and show what homework is due this week.”
+This installs the instructions. The skill guides first-time setup and installs
+the separate CLI if needed. Restart your coding agent if it does not discover
+the skill immediately.
+
+Requires Node.js 22+ and npm. To install the CLI directly, follow the
+[verified release installation guide](plugins/canvas-agent/references/install.md).
+The CLI is distributed through GitHub Releases. Verify it with:
+
+```sh
+canvas-agent --version
+canvas-agent --help
+canvas-agent instructions --json
+```
+
+For a source checkout, use `npm ci` and `npm run build` instead. Run
+`node /absolute/checkout/dist/cli.js` in place of `canvas-agent` if you have not
+installed the CLI globally.
 
 Choose where the vault should live; `~/canvas-vault` is the suggested default.
 Readings, drafts and generated work live in this vault. Give setup the chosen
 absolute path, then keep the full config and vault locations handy:
 
 ```sh
-node dist/cli.js setup --canvas-url https://canvas.example.edu --vault /absolute/private/canvas-vault --config /absolute/private/config.json
-node dist/cli.js auth verify --config /absolute/private/config.json
-node dist/cli.js courses list --config /absolute/private/config.json
-node dist/cli.js onboard --course 123 --config /absolute/private/config.json
-node dist/cli.js sync --course 123 --config /absolute/private/config.json
+canvas-agent setup --canvas-url https://canvas.example.edu --vault /absolute/private/canvas-vault --config /absolute/private/config.json
 ```
 
-Keep your Canvas token in the configured environment variable or a private
-adjacent `.env` file. Keep the config outside the vault. Existing configs keep
-their current paths; use `canvas-agent vault location --config CONFIG_PATH` to
-report the selected vault. `vault location --set ABS_PATH` updates only the
-selected config and requires an existing directory; it does not move or copy
-files. Choose courses explicitly and review sync notices and source coverage.
+Setup creates a blank private `.env` next to the config. Locally fill in
+`CANVAS_API_TOKEN` there, or set the configured token environment variable
+in your own terminal. Never paste the token into chat. Keep the config outside
+the vault. Then verify access and explicitly select a course:
+
+```sh
+canvas-agent auth verify --config /absolute/private/config.json
+canvas-agent courses list --config /absolute/private/config.json
+canvas-agent onboard --course 123 --config /absolute/private/config.json
+canvas-agent sync --course 123 --config /absolute/private/config.json
+```
+
+Existing configs keep their current paths; use
+`canvas-agent vault location --config CONFIG_PATH` to report the selected vault.
+`vault location --set ABS_PATH` updates only the selected config and requires an
+existing directory; it does not move or copy files. Choose courses explicitly
+and review sync notices and source coverage.
 
 ## Pick up where you left off
 
@@ -61,6 +85,12 @@ canvas-agent prep 123 --week 2026-10-12 --config /absolute/private/config.json
 canvas-agent assignment 123 --source /vault/path/prompt.md --mode outline --config /absolute/private/config.json
 canvas-agent task show TASK_ID --config /absolute/private/config.json
 ```
+
+Examples of requests to your coding agent include “What homework is due this
+week?”, “Prepare me for next class in course 123”, “Help me study for the exam
+using the saved course materials”, and “Review my draft against the rubric for
+this assignment”. Select the course and relevant period or assignment explicitly.
+Ask the agent to sync selected courses when you need fresh materials.
 
 At the start of a session, read the selected config fresh and report its full
 config and vault paths. If the configured vault is missing, report its location

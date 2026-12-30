@@ -1,6 +1,6 @@
 # CLI and environment requirements
 
-The marked contract is authoritative and copied into root AGENTS.md and all three skills by `npm run context:sync`. Tests reject drift.
+The marked contract is authoritative and copied into root AGENTS.md and all skills by `npm run context:sync`. Tests reject drift.
 
 <!-- canvas-agent-cli:start -->
 ## Core CLI contract
@@ -17,7 +17,7 @@ Recover first with `task list`, `task show UUID` and `task output UUID`; preserv
 
 For authoring, save a separate candidate in the task's private working directory with exact `Task: UUID`, `## Required heading`, `### Exact question/item`, and saved source paths in backticks. Complete every scoped requirement or mark specific missing inputs `PENDING`. The four assignment modes have distinct outcomes: outline maps requirements to an evidence-backed outline; draft is the complete permitted deliverable; review assesses supplied work without replacing or grading it; discuss answers only the saved inquiry in a separate note. Prep is a finished synthesis and answers every posted question. New prep tasks have no lexical word gate; preserve saved requirements on older tasks. Execute derived values and substantive review with the coding harness, verify inputs and preserve meaningful assumptions/results; the CLI does not execute calculations, create workbooks or certify correctness. Spreadsheet formulas require host recalculation; inspect coordinates and required formats.
 
-Register multi-file work with `task complete UUID --manifest ABS_JSON` from the task working directory. The harness owns execution; manifest execution/check entries report what the harness did and are not proof. Completion snapshots registered files. Revision creates a new full artifact while preserving prior work. Approve only at explicit student direction; approval creates versioned local Finals/companions, never a Canvas submission. Detailed manifest, recovery and conditional command procedures follow below; resolve installed references with `instructions --json` and read linked files relative to the skill.
+Register multi-file work with `task complete UUID --manifest ABS_JSON` from the task working directory. The harness owns execution; manifest execution/check entries report what the harness did and are not proof. Completion snapshots registered files. Revision creates a new full artifact while preserving prior work. Approve only at explicit student direction; approval creates versioned local Finals/companions, never a Canvas submission. Read the CLI reference for detailed manifest, recovery and conditional command procedures. Resolve installed instructions with `instructions --json` and skill references relative to the skill.
 <!-- canvas-agent-cli:end -->
 
 ### Installed instruction lookup
@@ -35,8 +35,9 @@ be non-empty printable text, up to 4096 characters. `--page` requires `--topic`.
 
 ## Install and select the exact CLI
 
-Node 22+ and npm are required. Build a clone with npm ci and npm run build;
-run node /absolute/checkout/dist/cli.js or the separately installed canvas-agent.
+Node 22+ and npm are required. Follow [installation](install.md) for the
+versioned release, or build an authorized checkout with npm ci and npm run build.
+Run node /absolute/checkout/dist/cli.js or the separately installed canvas-agent.
 The plugin supplies instructions, not a CLI, credentials, hosted server or model.
 Use --version and --help to identify the installed command. All examples below
 are subcommands; pass --config ABS_CONFIG and --json for machine-readable output.
@@ -44,7 +45,7 @@ A successful command is not proof of source completeness or academic correctness
 
 ## Setup and authentication
 
-setup --canvas-url URL [--vault ABS_PATH] creates a new config and private adjacent
+setup --canvas-url URL --vault ABS_PATH creates a new config and private adjacent
 .env template without replacing existing files. The default vault is ~/canvas-vault.
 Have the student provision the configured token variable locally, never in chat
 or command arguments. Process variables take precedence over adjacent .env.

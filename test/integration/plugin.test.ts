@@ -25,7 +25,12 @@ describe("portable agent plugin", () => {
 
   it("bundles all skill references inside the plugin with no dependency on a source checkout", async () => {
     const skills = await readdir(resolve(root, "skills"))
-    expect(skills.sort()).toEqual(["assignment-workflow", "canvas-workspace", "setup-and-sync"])
+    expect(skills.sort()).toEqual([
+      "assignment-workflow",
+      "canvas-agent",
+      "canvas-workspace",
+      "setup-and-sync",
+    ])
     for (const skill of skills) {
       const file = resolve(root, "skills", skill, "SKILL.md")
       const text = await readFile(file, "utf8")
@@ -35,7 +40,7 @@ describe("portable agent plugin", () => {
       expect(metadata.description.length).toBeGreaterThan(20)
       for (const match of text.matchAll(/\]\(([^)]+)\)/g)) {
         const target = resolve(dirname(file), match[1] ?? "")
-        expect(relative(root, target).startsWith("..")).toBe(false)
+        expect(relative(dirname(file), target).startsWith("..")).toBe(false)
         expect((await lstat(target)).isFile()).toBe(true)
       }
     }

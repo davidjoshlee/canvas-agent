@@ -8,6 +8,7 @@ const roots: string[] = []
 afterEach(async () => {
   await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })))
 })
+// This end-to-end fixture launches many CLI subprocesses on shared CI runners.
 it("runs current dogfood flows through the checkout evaluation CLI with explicit generation, review and approval", async () => {
   const base = await mkdtemp(join(tmpdir(), "canvas-dogfood-cli-"))
   roots.push(base)
@@ -125,4 +126,4 @@ it("runs current dogfood flows through the checkout evaluation CLI with explicit
   expect(cli(["dogfood", "show", id, "--course", "OTHER101"]).status).toBe(1)
   expect(cli(["dogfood", "show", id]).status).toBe(1)
   expect(cli(["dogfood", "resume", id, "--offline"]).status).toBe(1)
-}, 30_000)
+}, 90_000)

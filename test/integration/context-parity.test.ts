@@ -3,6 +3,7 @@ import { tmpdir } from "node:os"
 import { dirname, resolve } from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
 import {
+  bundledReferences,
   CONTEXT_CORE_BUDGET_BYTES,
   CONTEXT_ENTRY_BUDGET_BYTES,
   CONTEXT_SKILL_BUDGET_BYTES,
@@ -18,6 +19,7 @@ const targets = [
   "plugins/canvas-agent/skills/canvas-workspace/SKILL.md",
   "plugins/canvas-agent/skills/assignment-workflow/SKILL.md",
   "plugins/canvas-agent/skills/setup-and-sync/SKILL.md",
+  "plugins/canvas-agent/skills/canvas-agent/SKILL.md",
 ]
 const start = "<!-- canvas-agent-cli:start -->"
 const end = "<!-- canvas-agent-cli:end -->"
@@ -45,6 +47,20 @@ async function fixture() {
     )
   }
   await writeFile(resolve(root, WORKFLOW_REFERENCE), workflowReference())
+  await writeFile(
+    resolve(root, "plugins/canvas-agent/references/install.md"),
+    "Synthetic installation",
+  )
+  for (const { file, name } of bundledReferences()) {
+    await mkdir(dirname(resolve(root, file)), { recursive: true })
+    const contents =
+      name === "cli.md"
+        ? `Before ${source}\n${canonical}\n\nAfter ${source}\n`
+        : name === "workflows.md"
+          ? workflowReference()
+          : "Synthetic installation"
+    await writeFile(resolve(root, file), contents)
+  }
   return root
 }
 
@@ -59,6 +75,7 @@ describe("shared agent CLI context", () => {
       resolve(root, source),
       `${canonical}\n## Detailed reference\n${"x".repeat(100_000)}`,
     )
+    await syncContext(root, true)
     expect(await syncContext(root)).toEqual([])
     expect(await readFile(resolve(root, targets[0]), "utf8")).not.toContain("x".repeat(100))
   })
@@ -104,6 +121,20 @@ describe("shared agent CLI context", () => {
     expect(await syncContext(root, true)).toEqual([WORKFLOW_REFERENCE])
     expect(await readFile(path, "utf8")).toBe(workflowReference())
     expect(await Promise.all(targets.map((file) => readFile(resolve(root, file))))).toEqual(before)
+  })
+
+  it("detects and repairs drift in independently installable skill references", async () => {
+    const root = await fixture()
+    const reference = bundledReferences().find(
+      ({ file, name }) => file.includes("/canvas-agent/references/") && name === "workflows.md",
+    )
+    if (!reference) throw new Error("Expected flagship workflow reference")
+    const path = resolve(root, reference.file)
+    await writeFile(path, "Stale workflow")
+    await expect(syncContext(root)).rejects.toThrow("CLI context drift")
+    expect(await readFile(path, "utf8")).toBe("Stale workflow")
+    expect(await syncContext(root, true)).toEqual([reference.file])
+    expect(await readFile(path, "utf8")).toBe(workflowReference())
   })
 
   it("warns about large surrounding instructions and retains a separate hard file bound", async () => {

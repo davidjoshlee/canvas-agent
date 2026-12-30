@@ -19,11 +19,25 @@ import { readBoundedFile } from "../src/shared/fs-safety.ts"
 
 export { CONTEXT_CORE_BUDGET_BYTES, CONTEXT_ENTRY_BUDGET_BYTES, CONTEXT_SKILL_BUDGET_BYTES }
 export const WORKFLOW_REFERENCE = "plugins/canvas-agent/references/workflows.md"
+export const SKILL_NAMES = [
+  "canvas-agent",
+  "canvas-workspace",
+  "assignment-workflow",
+  "setup-and-sync",
+]
+export const bundledReferences = () =>
+  SKILL_NAMES.flatMap((skill) =>
+    ["cli.md", "workflows.md", "install.md"].map((name) => ({
+      file: `plugins/canvas-agent/skills/${skill}/references/${name}`,
+      name,
+    })),
+  )
 const targets = [
   "AGENTS.md",
   "plugins/canvas-agent/skills/canvas-workspace/SKILL.md",
   "plugins/canvas-agent/skills/assignment-workflow/SKILL.md",
   "plugins/canvas-agent/skills/setup-and-sync/SKILL.md",
+  "plugins/canvas-agent/skills/canvas-agent/SKILL.md",
 ]
 const workflowTargets = {
   "AGENTS.md": ["prep", "outline", "draft", "review", "discuss"],
@@ -148,7 +162,16 @@ export async function syncContext(
     }),
   )
   const fullText = await readText(WORKFLOW_REFERENCE)
-  documents.push({ file: WORKFLOW_REFERENCE, text: fullText, updated: workflowReference() })
+  const workflows = workflowReference()
+  documents.push({ file: WORKFLOW_REFERENCE, text: fullText, updated: workflows })
+  const references = {
+    "cli.md": await readText(source),
+    "workflows.md": workflows,
+    "install.md": await readText("plugins/canvas-agent/references/install.md"),
+  }
+  for (const { file, name } of bundledReferences()) {
+    documents.push({ file, text: await readText(file), updated: references[name] })
+  }
   for (const document of documents) if (document.warning) warnings.push(document.warning)
   for (const warning of warnings) warn(warning)
   const changed = documents.filter(({ text, updated }) => text !== updated)
