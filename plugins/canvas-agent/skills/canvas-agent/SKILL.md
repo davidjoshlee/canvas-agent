@@ -1,11 +1,13 @@
 ---
 name: canvas-agent
-description: Use Canvas Agent for Canvas LMS coursework and school planning, including guided setup, course sync, homework and deadlines, class preparation, exam study, assignment outlines, drafts and reviews, and recovery of saved work. Requires a local coding host and separately installed CLI.
+description: Sync Canvas courses to your computer so your AI agent can see what's due, prep for class, study for exams, and help with assignments using your actual course materials. Requires the Canvas Agent CLI and a local coding agent.
 ---
 
 # Canvas Agent
 
-Use the selected Canvas Agent vault and CLI for the student's requested course work. This skill also works when installed alone. Read [installation](references/install.md) if the CLI is missing or needs an explicitly requested update. Use [CLI details](references/cli.md) for commands and [academic workflows](references/workflows.md) for default authoring requirements. Resolve these links relative to this skill.
+Instead of uploading the same PDFs and assignment prompts every time you open a new chat, sync your Canvas courses to your computer. Your agent can pick up where you left off, with your readings, assignments and deadlines already available.
+
+Use the selected Canvas Agent vault and CLI for the student's requested coursework. This skill works on its own with the separately installed CLI. Read [installation](references/install.md) if the CLI is missing or needs an explicitly requested update. Use [CLI details](references/cli.md) for commands and [academic workflows](references/workflows.md) for default authoring requirements. Resolve these links relative to this skill.
 
 <!-- canvas-agent-cli:start -->
 ## Core CLI contract
